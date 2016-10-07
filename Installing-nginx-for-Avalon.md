@@ -46,11 +46,18 @@
        * `AVALON_BASE_URL` with the url of your avalon rails app.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
        *  The `listen` port in the `http` block.  Select a port that does not impact other services you are running.  If you are not running anything on 1817, the default is fine.
 
-5. Start nginx `/usr/local/nginx/sbin/nginx`
+1. Start nginx `/usr/local/nginx/sbin/nginx`
         
     Creating a startup/init script for nginx is distro-specific, but nginx itself is [easy to control from the command line](https://www.nginx.com/resources/wiki/start/topics/tutorials/commandline/), so creating a start/stop/reload/restart script shouldn't be difficult.  You can find init scripts for many distros [here](https://www.nginx.com/resources/wiki/start/topics/examples/initscripts/).
 
-6. In your avalon app open `config/avalon.yml` and under the proper environment (`development`, `test`, or `production`) set the `server` and `_base` paths in the streaming block (the ports are the ones set in `nginx.conf`):
+1. In your avalon app open `config/avalon.yml` and under the proper environment (`development`, `test`, or `production`) set the `server` and `_base` paths in the streaming block (the ports are the ones set in `nginx.conf`):
   * `server: nginx`
-  * `rtmp_base: rtmp://localhost:1935/avalon`
-  * `http_base: http://localhost:1817/avalon`
+  * `rtmp_base: rtmp://server.library.somewhere.edu:1935/avalon`
+  * `http_base: http://server.library.somewhere.edu:1817/avalon`
+
+1.  Update preexisting content if applicable.  If you have streaming content in your directory (due to previously using another streaming server for this Avalon instance) you need to update it.  If this is a fresh install, you can skip this step.  To update your content:
+  1.  Log into the server hosting your Avalon rails app
+  1.  Go to the root directory of your Avalon rails app and run `rails c` if you are in the development environment.  If you are in test or production run: `cd script && RAILS_ENV=environment bundle exec script/rails c` replacing environment with the applicable environment. 
+  1.  Once the rails console has launched run `Derivative.find_each { |d| d.set_streaming_locations!; d.save }` to update your derivatives.  
+
+1.  Restart your Avalon rails app.
