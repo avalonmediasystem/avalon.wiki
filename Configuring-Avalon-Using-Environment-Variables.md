@@ -10,7 +10,7 @@ Most of Avalon's configuration settings can be replaced by environment variables
   * `MEDIAINFO_PATH`
   * Streaming server settings:
     * `STREAM_BASE`
-    * `STREAM_SERVER`: `adobe`, `wowza`, or `generic`
+    * `STREAM_SERVER`: `adobe`, `wowza`, `nginx`, or `generic`
     * `STREAM_TOKEN_TTL`
     * `STREAM_RTMP_BASE`
     * `STREAM_HTTP_BASE`
