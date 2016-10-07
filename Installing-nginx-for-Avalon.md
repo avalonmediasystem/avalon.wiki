@@ -45,6 +45,7 @@
        * `PATH/TO/STREAMFILES` to point to the `content_path` from `config/avalon.yml`.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
        * `AVALON_BASE_URL` with the url of your avalon rails app.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
        *  The `listen` port in the `http` block.  Select a port that does not impact other services you are running.  If you are not running anything on 1817, the default is fine.
+       * (Optional) Change `resolver` in the `http` block from `8.8.8.8` to a local DNS server if desired.
 
 1. Start nginx `/usr/local/nginx/sbin/nginx`
         
