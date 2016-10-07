@@ -105,3 +105,9 @@
         /usr/local/nginx/sbin/nginx
         
     Creating a startup/init script for nginx is distro-specific, but nginx itself is [easy to control from the command line](https://www.nginx.com/resources/wiki/start/topics/tutorials/commandline/), so creating a start/stop/reload/restart script shouldn't be difficult.
+
+6. Configure Avalon with the following streaming server values:
+
+        STREAM_SERVER=nginx
+        STREAM_HTTP_BASE=http://NGINX_HOST:NGINX_PORT/avalon
+        STREAM_RTMP_BASE=rtmp://NGINX_HOST:NGINX_PORT/avalon
