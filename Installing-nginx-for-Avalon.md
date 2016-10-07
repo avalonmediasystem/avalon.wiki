@@ -52,9 +52,6 @@
 
 6. In your avalon app open `config/avalon.yml` and under the proper environment (`development`, `test`, or `production`) set the `server` and `_base` paths in the streaming block:
   >`streaming:
-
   >  server: nginx
-
   >  rtmp_base: rtmp://localhost:1936/avalon
-
   >  http_base: http://localhost:1817/avalon`
