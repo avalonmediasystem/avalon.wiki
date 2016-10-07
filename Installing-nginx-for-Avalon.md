@@ -32,8 +32,9 @@
    1. Create the user: `usseradd nginx`
    1. Grant read-access to nginx:
       1.  Locate your streaming files:
-        * In an already configured avalon open `config/avalon.yml` and look in the `streaming` block
-        * If you have not yet installed avalon, you will need to create a location.  When installed avalon make sure your `streaming` block in `config/avalon.yml` points to this location.
+        * In an already configured avalon open `config/avalon.yml` and look in the `streaming` block for `content_path`
+        * If you have not yet installed avalon, you will need to create a location.  When installed avalon make sure your `content_path` in the `streaming` block within `config/avalon.yml` points to this location.
+       1.  Either set read permissions for all users the `content_path` directory or add `ngnix` to a group that has read permissions to the directory.
     
 
 4. Create `/usr/local/nginx/conf/nginx.conf` (making sure to replace `/PATH/TO/STREAMFILES` and `AVALON_BASE_URL` with appropriate values):
