@@ -34,87 +34,17 @@
       1.  Locate your streaming files:
         * In an already configured avalon open `config/avalon.yml` and look in the `streaming` block for `content_path`
         * If you have not yet installed avalon, you will need to create a location.  When installed avalon make sure your `content_path` in the `streaming` block within `config/avalon.yml` points to this location.
-       1.  Either set read permissions for all users the `content_path` directory or add `ngnix` to a group that has read permissions to the directory.
+       1.  Either set read permissions for all users the `content_path` directory or add `ngnix` to a group that has read permissions to the directory.  Typical avalon installs have this directory owned by the matterhorn user with read permission to all users.
     
 
-4. Create `/usr/local/nginx/conf/nginx.conf` (making sure to replace `/PATH/TO/STREAMFILES` and `AVALON_BASE_URL` with appropriate values):
-
-        user nginx;
-        worker_processes 4;
-
-        events {
-          worker_connections 1024;
-        }
-
-        rtmp {
-          server {
-            listen 1935;
-            chunk_size 4000;
-
-            application avalon {
-              play /PATH/TO/STREAMFILES;
-              on_play http://AVALON_BASE_URL/authorize.txt;
-            }
-          }
-        }
-          
-        http {
-          server {
-            listen 80;
-
-            vod_mode local;
-            vod_last_modified 'Sun, 19 Nov 2000 08:52:00 GMT';
-            vod_last_modified_types *;
-            vod_metadata_cache metadata_cache 512m;
-            vod_response_cache response_cache 128m;
-            gzip on;
-            gzip_types application/vnd.apple.mpegurl;
-            open_file_cache          max=1000 inactive=5m;
-            open_file_cache_valid    2m;
-            open_file_cache_min_uses 1;
-            open_file_cache_errors   on;
-            
-            location ~ ^/avalon/(?<stream>.+)/(?<resource>.+\.(?:m3u8|ts)) {
-              alias /PATH/TO/STREAMFILES/$stream;
-              vod hls;
-
-              set $token "$arg_token";
-              add_header X-Stream-Auth-Token "$token";
-              
-              sub_filter_types application/vnd.apple.mpegurl;
-              sub_filter_once off;
-              sub_filter '.ts' ".ts?token=$token";
-
-              auth_request /auth;
-              add_header Access-Control-Allow-Headers '*';
-              add_header Access-Control-Expose-Headers 'Server,range,Content-Length,Content-Range';
-              add_header Access-Control-Allow-Methods 'GET, HEAD, OPTIONS';
-              add_header Access-Control-Allow-Origin '*';
-              expires 100d;
-            }
-
-            location = /auth {
-              resolver 127.0.0.11;
-              proxy_pass http://AVALON_BASE_URL/authorize.txt?token=$token&name=$stream;
-              proxy_pass_request_body off;
-              proxy_set_header Content-Length "";
-              proxy_set_header X-Original-URI $request_uri;
-            }
-
-            location /crossdomain.xml {
-              default_type text/xml;
-              return 200 '<?xml version="1.0"?>
-                <!DOCTYPE cross-domain-policy SYSTEM "http://www.adobe.com/xml/dtds/cross-domain-policy.dtd">
-                <cross-domain-policy>
-                  <site-control permitted-cross-domain-policies="all"/>
-                  <allow-access-from domain="*" secure="false"/>
-                  <allow-http-request-headers-from domain="*" headers="*" secure="false"/>
-                </cross-domain-policy>';
-              expires 24h;
-            }
-          }
-        }
-
+1. Create your nginx conf:
+    1.  If not root: `sudo su - root`
+    1.  `mv /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.original && touch /usr/local/nginx/conf/nginx.conf`
+    1.  Insert the content [example conf file](https://github.com/avalonmediasystem/config-files/blob/master/nginx/nginx.conf] into `/usr/local/nginx/conf/nginx.conf` using your text editor of choice.
+    1.  In `/usr/local/nginx/conf/nginx.conf` edit:
+       *. `PATH/TO/STREAMFILES` to point to the `content_path` from `config/avalon.yml`.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
+       *. `AVALON_BASE_URL` with the url of your avalon rails app.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
+       *.  The `listen` port in the `http` block.  Select a port that does not impact other services you are running.  If you are not running anything on 1817, the default is fine.
 5. Start nginx:
 
         /usr/local/nginx/sbin/nginx
