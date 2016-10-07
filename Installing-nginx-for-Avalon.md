@@ -18,19 +18,15 @@
    
   
 
-2. Build nginx with rtmp and vod modules:
-
-        git clone https://github.com/nginx/nginx.git \
-          && cd nginx && git checkout -b latest-tag $(git describe --tags) && cd ..
-        git clone https://github.com/arut/nginx-rtmp-module.git 
-          && cd nginx-rtmp-module && git checkout -b latest-tag $(git describe --tags) && cd ..
-        git clone https://github.com/kaltura/nginx-vod-module.git 
-          && cd nginx-vod-module && git checkout -b latest-tag $(git describe --tags) && cd ..
-        cd nginx
-        ./configure --with-file-aio --with-cc-opt="-O3" \
-            --add-module=/usr/src/nginx-rtmp-module --add-module=/usr/src/nginx-vod-module \
-            --with-http_auth_request_module --with-http_sub_module
-        sudo make install
+1. Checkout and build nginx with rtmp and vod modules:
+   1.  Clone nginx, rtmp, and vod:
+     1.  `git clone https://github.com/nginx/nginx.git && cd nginx && git checkout $(git describe --tags) && cd ..`
+     1.  `git clone https://github.com/arut/nginx-rtmp-module.git && cd nginx-rtmp-module && git checkout -b $(git describe --tags) && cd ..`
+     1.  `git clone https://github.com/kaltura/nginx-vod-module.git && cd nginx-vod-module && git checkout $(git describe --tags) && cd ..`
+    1.  Build nginx:
+      1.  `cd nginx`
+      1.  `./auto/configure --with-file-aio --with-cc-opt="-O3" --add-module=../nginx-rtmp-module --add-module=../nginx-vod-module --with-http_auth_request_module --with-http_sub_module`
+      1.  `sudo make install`
 
 3. Create a user called `nginx` with read-access rights to your streaming files.
 
