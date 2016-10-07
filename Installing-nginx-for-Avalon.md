@@ -14,7 +14,7 @@
     1. `yum install zlib zlib-devel`
     1. `yum install mediainfo`
     1. `yum install ffmpeg`
-    As one large command: `yum install -y openssl openssl-devel pcre pcre-devel zlib zlib-devel mediainfo ffmpeg`
+    1. As one large command: `yum install -y openssl openssl-devel pcre pcre-devel zlib zlib-devel mediainfo ffmpeg`
    
   
 
