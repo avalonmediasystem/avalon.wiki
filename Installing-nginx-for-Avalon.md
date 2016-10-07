@@ -109,5 +109,5 @@
 6. Configure Avalon with the following streaming server values:
 
         STREAM_SERVER=nginx
-        STREAM_HTTP_BASE=http://NGINX_HOST:NGINX_PORT/avalon
-        STREAM_RTMP_BASE=rtmp://NGINX_HOST:NGINX_PORT/avalon
+        STREAM_HTTP_BASE=http://NGINX_HOST:NGINX_HTTP_PORT/avalon
+        STREAM_RTMP_BASE=rtmp://NGINX_HOST/avalon
