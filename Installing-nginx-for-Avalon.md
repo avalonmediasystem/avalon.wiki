@@ -21,7 +21,7 @@
 1. Checkout and build nginx with rtmp and vod modules:
    1.  Clone nginx, rtmp, and vod:
      1.  `git clone https://github.com/nginx/nginx.git && cd nginx && git checkout $(git describe --tags) && cd ..`
-     1.  `git clone https://github.com/arut/nginx-rtmp-module.git && cd nginx-rtmp-module && git checkout -b $(git describe --tags) && cd ..`
+     1.  `git clone https://github.com/arut/nginx-rtmp-module.git && cd nginx-rtmp-module && git checkout $(git describe --tags) && cd ..`
      1.  `git clone https://github.com/kaltura/nginx-vod-module.git && cd nginx-vod-module && git checkout $(git describe --tags) && cd ..`
     1.  Build nginx:
       1.  `cd nginx`
