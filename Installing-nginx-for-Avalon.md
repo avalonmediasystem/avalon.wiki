@@ -1,8 +1,8 @@
 1. Install prerequisites:
     * distro-specific build tools
-    * libssl
-    * libpcre3
-    * zlib
+    * libssl (with dev headers)
+    * libpcre3 (with dev headers)
+    * zlib (with dev headers)
     * mediainfo
     * ffmpeg
 
