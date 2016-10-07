@@ -42,9 +42,9 @@
     1.  `mv /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.original && touch /usr/local/nginx/conf/nginx.conf`
     1.  Insert the content [example conf file](https://github.com/avalonmediasystem/config-files/blob/master/nginx/nginx.conf] into `/usr/local/nginx/conf/nginx.conf` using your text editor of choice.
     1.  In `/usr/local/nginx/conf/nginx.conf` edit:
-       *. `PATH/TO/STREAMFILES` to point to the `content_path` from `config/avalon.yml`.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
-       *. `AVALON_BASE_URL` with the url of your avalon rails app.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
-       *.  The `listen` port in the `http` block.  Select a port that does not impact other services you are running.  If you are not running anything on 1817, the default is fine.
+       * `PATH/TO/STREAMFILES` to point to the `content_path` from `config/avalon.yml`.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
+       * `AVALON_BASE_URL` with the url of your avalon rails app.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
+       *  The `listen` port in the `http` block.  Select a port that does not impact other services you are running.  If you are not running anything on 1817, the default is fine.
 5. Start nginx:
 
         /usr/local/nginx/sbin/nginx
