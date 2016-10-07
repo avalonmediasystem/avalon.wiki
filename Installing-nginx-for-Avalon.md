@@ -45,14 +45,13 @@
        * `PATH/TO/STREAMFILES` to point to the `content_path` from `config/avalon.yml`.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
        * `AVALON_BASE_URL` with the url of your avalon rails app.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
        *  The `listen` port in the `http` block.  Select a port that does not impact other services you are running.  If you are not running anything on 1817, the default is fine.
-5. Start nginx:
 
-        /usr/local/nginx/sbin/nginx
+5. Start nginx `/usr/local/nginx/sbin/nginx`
         
-    Creating a startup/init script for nginx is distro-specific, but nginx itself is [easy to control from the command line](https://www.nginx.com/resources/wiki/start/topics/tutorials/commandline/), so creating a start/stop/reload/restart script shouldn't be difficult.
+    Creating a startup/init script for nginx is distro-specific, but nginx itself is [easy to control from the command line](https://www.nginx.com/resources/wiki/start/topics/tutorials/commandline/), so creating a start/stop/reload/restart script shouldn't be difficult.  You can find init scripts for many distros [here](https://www.nginx.com/resources/wiki/start/topics/examples/initscripts/).
 
-6. Configure Avalon with the following streaming server values:
-
-        STREAM_SERVER=nginx
-        STREAM_HTTP_BASE=http://NGINX_HOST:NGINX_HTTP_PORT/avalon
-        STREAM_RTMP_BASE=rtmp://NGINX_HOST/avalon
+6. In your avalon app open `config/avalon.yml` and under the proper environment (`development`, `test`, or `production`) set the `server` and `_base` paths in the streaming block:
+  `streaming:
+    server: nginx
+    rtmp_base: rtmp://localhost:1936/avalon
+    http_base: http://localhost:1817/avalon`
