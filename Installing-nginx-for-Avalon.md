@@ -1,10 +1,22 @@
 1. Install prerequisites:
-    * distro-specific build tools
-    * libssl (with dev headers)
-    * libpcre3 (with dev headers)
-    * zlib (with dev headers)
-    * mediainfo
-    * ffmpeg
+  * Generalized Install:
+    1. distro-specific build tools
+    1. libssl (with dev headers)
+    1. libpcre3 (with dev headers)
+    1. zlib (with dev headers)
+    1. mediainfo
+    1. ffmpeg
+  * RedHat/CentOS Specific:
+    1. `sudo su - root`
+    1. `yum groupinstall 'Development Tools'`
+    1. `yum install openssl openssl-devel`
+    1. `yum install pcre pcre-devel`
+    1. `yum install zlib zlib-devel`
+    1. `yum install mediainfo`
+    1. `yum install ffmpeg`
+    As one large command: `yum install -y openssl openssl-devel pcre pcre-devel zlib zlib-devel mediainfo ffmpeg`
+   
+  
 
 2. Build nginx with rtmp and vod modules:
 
