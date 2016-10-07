@@ -40,7 +40,7 @@
 1. Create your nginx conf:
     1.  If not root: `sudo su - root`
     1.  `mv /usr/local/nginx/conf/nginx.conf /usr/local/nginx/conf/nginx.conf.original && touch /usr/local/nginx/conf/nginx.conf`
-    1.  Insert the content [example conf file](https://github.com/avalonmediasystem/config-files/blob/master/nginx/nginx.conf] into `/usr/local/nginx/conf/nginx.conf` using your text editor of choice.
+    1.  Insert the content [example conf file](https://github.com/avalonmediasystem/config-files/blob/master/nginx/nginx.conf) into `/usr/local/nginx/conf/nginx.conf` using your text editor of choice.
     1.  In `/usr/local/nginx/conf/nginx.conf` edit:
        * `PATH/TO/STREAMFILES` to point to the `content_path` from `config/avalon.yml`.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
        * `AVALON_BASE_URL` with the url of your avalon rails app.  This needs to changed in two locations, the `rtmp` block and and the `http` block.
