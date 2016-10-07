@@ -1,0 +1,107 @@
+1. Install prerequisites:
+    * distro-specific build tools
+    * libssl
+    * libpcre3
+    * zlib
+    * mediainfo
+    * ffmpeg
+
+2. Build nginx with rtmp and vod modules:
+
+        git clone https://github.com/nginx/nginx.git \
+          && cd nginx && git checkout -b latest-tag $(git describe --tags) && cd ..
+        git clone https://github.com/arut/nginx-rtmp-module.git 
+          && cd nginx-rtmp-module && git checkout -b latest-tag $(git describe --tags) && cd ..
+        git clone https://github.com/kaltura/nginx-vod-module.git 
+          && cd nginx-vod-module && git checkout -b latest-tag $(git describe --tags) && cd ..
+        cd nginx
+        ./configure --with-file-aio --with-cc-opt="-O3" \
+            --add-module=/usr/src/nginx-rtmp-module --add-module=/usr/src/nginx-vod-module \
+            --with-http_auth_request_module --with-http_sub_module
+        sudo make install
+
+3. Create a user called `nginx` with read-access rights to your streaming files.
+
+4. Create `/usr/local/nginx/conf/nginx.conf` (making sure to replace `/PATH/TO/STREAMFILES` and `AVALON_BASE_URL` with appropriate values):
+
+        user nginx;
+        worker_processes 4;
+
+        events {
+          worker_connections 1024;
+        }
+
+        rtmp {
+          server {
+            listen 1935;
+            chunk_size 4000;
+
+            application avalon {
+              play /PATH/TO/STREAMFILES;
+              on_play http://AVALON_BASE_URL/authorize.txt;
+            }
+          }
+        }
+          
+        http {
+          server {
+            listen 80;
+
+            vod_mode local;
+            vod_last_modified 'Sun, 19 Nov 2000 08:52:00 GMT';
+            vod_last_modified_types *;
+            vod_metadata_cache metadata_cache 512m;
+            vod_response_cache response_cache 128m;
+            gzip on;
+            gzip_types application/vnd.apple.mpegurl;
+            open_file_cache          max=1000 inactive=5m;
+            open_file_cache_valid    2m;
+            open_file_cache_min_uses 1;
+            open_file_cache_errors   on;
+            
+            location ~ ^/avalon/(?<stream>.+)/(?<resource>.+\.(?:m3u8|ts)) {
+              alias /PATH/TO/STREAMFILES/$stream;
+              vod hls;
+
+              set $token "$arg_token";
+              add_header X-Stream-Auth-Token "$token";
+              
+              sub_filter_types application/vnd.apple.mpegurl;
+              sub_filter_once off;
+              sub_filter '.ts' ".ts?token=$token";
+
+              auth_request /auth;
+              add_header Access-Control-Allow-Headers '*';
+              add_header Access-Control-Expose-Headers 'Server,range,Content-Length,Content-Range';
+              add_header Access-Control-Allow-Methods 'GET, HEAD, OPTIONS';
+              add_header Access-Control-Allow-Origin '*';
+              expires 100d;
+            }
+
+            location = /auth {
+              resolver 127.0.0.11;
+              proxy_pass http://AVALON_BASE_URL/authorize.txt?token=$token&name=$stream;
+              proxy_pass_request_body off;
+              proxy_set_header Content-Length "";
+              proxy_set_header X-Original-URI $request_uri;
+            }
+
+            location /crossdomain.xml {
+              default_type text/xml;
+              return 200 '<?xml version="1.0"?>
+                <!DOCTYPE cross-domain-policy SYSTEM "http://www.adobe.com/xml/dtds/cross-domain-policy.dtd">
+                <cross-domain-policy>
+                  <site-control permitted-cross-domain-policies="all"/>
+                  <allow-access-from domain="*" secure="false"/>
+                  <allow-http-request-headers-from domain="*" headers="*" secure="false"/>
+                </cross-domain-policy>';
+              expires 24h;
+            }
+          }
+        }
+
+5. Start nginx:
+
+        /usr/local/nginx/sbin/nginx
+        
+    Creating a startup/init script for nginx is distro-specific, but nginx itself is [easy to control from the command line](https://www.nginx.com/resources/wiki/start/topics/tutorials/commandline/), so creating a start/stop/reload/restart script shouldn't be difficult.
