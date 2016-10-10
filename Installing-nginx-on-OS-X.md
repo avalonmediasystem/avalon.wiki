@@ -4,8 +4,7 @@ To install nginx for OS X:
 1.  If homebrew was previously installed:
   1. Update homebrew: `brew update`
   1. Uninstall any old stale versions of nginx: `brew uninstall nginx`
-1.  Install libav: `brew install libav`
-1.  Install nginx and associated modules: `brew install nginx-full --with-vod-module --with-rtmp-module --with-auth-req`
+1.  Install nginx and associated modules: `brew install nginx-full --with-vod-module --with-rtmp-module --with-auth-reqmodule`
 1.  Once this complete the console will print information about your install.  Review the location of the .conf file and the commands to start and stop nginx.  
   `Docroot is: /usr/local/var/www
 
