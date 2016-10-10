@@ -5,24 +5,10 @@ To install nginx for OS X:
   1. Update homebrew: `brew update`
   1. Uninstall any old stale versions of nginx: `brew uninstall nginx`
 1.  Install nginx and associated modules: `brew install nginx-full --with-vod-module --with-rtmp-module --with-auth-reqmodule`
-1.  Once this complete the console will print information about your install.  Review the location of the .conf file and the commands to start and stop nginx.  
-  `Docroot is: /usr/local/var/www
-
-The default port has been set in /usr/local/etc/nginx/nginx.conf to 8080 so that
-nginx can run without sudo.
-
-nginx will load all files in /usr/local/etc/nginx/servers/.
-
-- Tips -
-Run port 80:
- $ sudo chown root:wheel /usr/local/Cellar/nginx-full/1.10.1/bin/nginx
- $ sudo chmod u+s /usr/local/Cellar/nginx-full/1.10.1/bin/nginx
-Reload config:
- $ nginx -s reload
-Reopen Logfile:
- $ nginx -s reopen
-Stop process:
- $ nginx -s stop
-Waiting on exit process
- $ nginx -s quit
-`
+1.  Once this complete the console will print information about your install.  Review the location of the .conf file and the commands to start and stop nginx.  For streaming you'll need to start nginx in addition to the rails app for dev testing.
+1.  Copy the [example conf](https://github.com/avalonmediasystem/config-files/blob/master/nginx/nginx.conf.example) to your local nginx.conf
+  1. Change out the /PATH/TO/STREAMFILES/ entries to your steamfile 
+  1. Change `AVALON_BASE_URL` to your local host URL (probably 127.0.0.1:3000)
+  1. Change ports if needed
+1. Start nginx: `nginx`
+ 
