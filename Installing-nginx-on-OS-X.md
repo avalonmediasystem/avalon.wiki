@@ -10,5 +10,6 @@ To install nginx for OS X:
   1. Change out the /PATH/TO/STREAMFILES/ entries to your steamfile 
   1. Change `AVALON_BASE_URL` to your local host URL (probably 127.0.0.1:3000)
   1. Change ports if needed
+  1. Update your `avalon.yml` to point to the ports set in your `nginx.conf`
 1. Start nginx: `nginx`
  
