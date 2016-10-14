@@ -4,7 +4,8 @@ To install nginx for OS X:
 1.  If homebrew was previously installed:
   1. Update homebrew: `brew update`
   1. Uninstall any old stale versions of nginx: `brew uninstall nginx`
-1.  Install nginx and associated modules: `brew install nginx-full --with-vod-module --with-rtmp-module --with-auth-reqmodule`
+1.  Tap the home brew nginx repository: `brew tap nginx`
+1.  Install nginx and associated modules: `brew install nginx-full --with-vod-module --with-rtmp-module --with-auth-reqmodule --with-http_sub_module`
 1.  Once this complete the console will print information about your install.  Review the location of the .conf file and the commands to start and stop nginx.  For streaming you'll need to start nginx in addition to the rails app for dev testing.
 1.  Copy the [example conf](https://github.com/avalonmediasystem/config-files/blob/master/nginx/nginx.conf.example) to your local nginx.conf
   1. Change out the /PATH/TO/STREAMFILES/ entries to your steamfile 
