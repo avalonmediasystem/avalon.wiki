@@ -27,9 +27,17 @@ If needed you can install specific versions in homebrew, to do this:
 
 ### Ruby
 
+You can use either RVM or RBENV to manage versions of ruby and to switch between them.
+
+#### RVM
 1.  [Install RVM](https://rvm.io/)
 1.  Install Ruby 2.3.1 by running `rvm install 2.3.1`
 1.  Set Ruby 2.3.1 to your default ruby via `rvm use 2.3.1 --default`
+
+#### RBENV
+1.  Install RBENV via homebrew with `brew install rbenv`
+1.  Install Ruby 2.3.1 by running `rbenv install 2.3.1`
+1.  Set Ruby 2.3.1 to your default ruby via `rbenv use 2.3.1 --default`
 
 ## Setting up the Docker Containers
 
