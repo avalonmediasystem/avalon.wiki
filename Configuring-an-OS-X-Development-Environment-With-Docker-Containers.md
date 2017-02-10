@@ -61,8 +61,11 @@ Once docker has been started you should be able to access the following:
 This is needed for transcoding to work properly.
 
 1.  Open a new terminal window and log in as root via `sudo su - root`
-1.  Cd to your `avalon-docker` directory, if this directory does container a directory called `masterfiles` directory, create the directory
-1.  Create a symlink to this directory via `cd /` and `sudo ln -s /PATH/TO/avalon-docker/masterfiles/ .`
+1.  `mkdir /masterfiles && chmod 0777 /masterfiles`
+1.  Configure Docker for Mac to allow you to mount `/masterfiles` within a container.
+  1. Click the Docker for Mac menu bar item and select **Preferences...**.<br/>![](https://docs.docker.com/docker-for-mac/images/whale-in-menu-bar.png)
+  1. On the **File Sharing** tab, click **+** and add `/masterfiles` to the list of exported directories.<br/>![](https://docs.docker.com/docker-for-mac/images/settings-file-share.png)
+  1. Click **Apply & Restart** and wait for Docker to restart.
 
 ## Configuring Avalon
 
