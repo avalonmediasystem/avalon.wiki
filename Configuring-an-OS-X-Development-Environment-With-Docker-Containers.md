@@ -44,7 +44,7 @@ You can use either RVM or RBENV to manage versions of ruby and to switch between
 1. Git clone the avalon-docker repo: 
   * via https: `git clone https://github.com/avalonmediasystem/avalon-docker/`
   * via ssh: `git clone git@github.com:avalonmediasystem/avalon-docker.git`
-1. Enter the repo via `cd avalon-docker` and select the develop branch `git checkout develop`
+1. Enter the repo via `cd avalon-docker` and select the develop branch `git checkout development`
 1. Follow the instructions in [networking.md](https://github.com/avalonmediasystem/avalon-docker/blob/development/networking.md).
 1. Compose your docker containers: `docker-compose pull`
 1. Start your docker containers: `docker-compose up`
