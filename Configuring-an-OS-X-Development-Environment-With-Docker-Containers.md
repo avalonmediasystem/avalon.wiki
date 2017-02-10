@@ -64,7 +64,6 @@ This is needed for transcoding to work properly.
 1. Enter the repo via `cd avalon` and select the develop branch `git checkout develop`
 1. Follow the installation directions in [readme.md](https://github.com/avalonmediasystem/avalon/blob/develop/README.md#installing-avalon-6-for-devs)
 1. In the root of your avalon directly make a file called `.env.development` and place the content from the [avalon-docker .env.development into it](https://github.com/avalonmediasystem/avalon-docker/blob/development/.env.development)
-1
 
 ## Starting Avalon
 1.  If your docker containers are not up, open a terminal window, cd to your your `avalon-docker` directory and run `docker-compose up`, leave this window open
