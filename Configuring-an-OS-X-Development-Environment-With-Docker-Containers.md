@@ -87,6 +87,6 @@ This is needed for transcoding to work properly.
   1.  `docker rm ID`
 1.  To delete ALL docker containers (not just the Avalon ones, all of them)  on your system `docker stop $(docker ps -a -q)` and `docker rm $(docker ps -a -q)`
 
-There is also currently a docker bug where even if you remove the containers following the directions above your qcow2 file (located at: `/Users/YOUR USER NAME/Library/Containers/com.docker.docker/Data/com.docker.driver.amd64-linux/`) will never shrink.  As such you may need to occasional remove this file and then rerun `docker-compose pull` and `docker-compose up` to trigger a fresh build of your containers and free up disk space.
+There is also currently a docker bug where even if you remove the containers following the directions above your qcow2 file (located at: `/Users/YOUR USER NAME/Library/Containers/com.docker.docker/Data/com.docker.driver.amd64-linux/`) will never shrink.  As such you may need to occasionally delete this file and then rerun `docker-compose pull` and `docker-compose up` to trigger a fresh build of your containers and free up disk space.
 
 You can open the docker app on Mac and in `Preferences > Advanced` configure how much RAM and CPU your containers use (this will be split across all containers you have started, this is not per container).
