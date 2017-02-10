@@ -9,7 +9,7 @@ This was last tested on OS X 10.12.3 using Docker 1.13.
 The dependencies for this setup are mediainfo, ffmpeg, Docker, git, and Ruby.  At the time of writing this document the Avalon dev team was using ffmpeg 3.2.3, mediainfo 0.7.92.1, Docker 1.13, and Ruby 2.3.1.  If you are unfamiliar with installing this dependencies, please follow the suggested methods below:
 
 ### Docker
-Visit the [Docker for Mac website](https://docs.docker.com/docker-for-mac/) and download the Stable channel dmg.  Then install the dmg.
+Visit the [Docker for Mac website](https://docs.docker.com/docker-for-mac/) and download the Stable channel dmg.  Then install the dmg. Make sure you start Docker at least once after installing it. It runs a few more post install tasks and you can't continue with the rest of the instructions until this has been done.
 
 ### ffmpeg, mediainfo, and git 
 
