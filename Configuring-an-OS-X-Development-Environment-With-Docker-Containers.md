@@ -53,7 +53,7 @@ Once docker has been started you should be able to access the following:
 This is needed for transcoding to work properly.
 
 1.  Open a new terminal window and log in as root via `sudo su - root`
-1.  Cd to your `avalon-docker` directory, if this directory does not create a `masterfiles` directory, create it
+1.  Cd to your `avalon-docker` directory, if this directory does container a directory called `masterfiles` directory, create the directory
 1.  Create a symlink to this directory via `cd /` and `sudo ln -s /PATH/TO/avalon-docker/masterfiles/ .`
 
 ## Configuring Avalon
