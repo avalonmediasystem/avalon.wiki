@@ -74,7 +74,7 @@ This is needed for transcoding to work properly.
   * via ssh: `git clone git@github.com:avalonmediasystem/avalon.git`
 1. Enter the repo via `cd avalon` and select the develop branch `git checkout develop`
 1. In the root of your avalon directly make a file called `.env.development` and place the content from the [avalon-docker .env.development into it](https://github.com/avalonmediasystem/avalon-docker/blob/development/.env.development)
-1. Follow the installation directions in [readme.md](https://github.com/avalonmediasystem/avalon/blob/develop/README.md#installing-avalon-6-for-devs)
+1. Follow the installation directions in [readme.md](https://github.com/avalonmediasystem/avalon/blob/develop/README.md#installing-avalon-6-for-devs).  However, do not the final `bundle exec rake server:` command.  Skip this step and proceed to the next section.
 
 
 ## Starting Avalon
