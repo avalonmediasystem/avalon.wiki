@@ -48,6 +48,7 @@ You can use either RVM or RBENV to manage versions of ruby and to switch between
 1. Follow the instructions in [networking.md](https://github.com/avalonmediasystem/avalon-docker/blob/development/networking.md).
 1. Compose your docker containers: `docker-compose pull`
 1. Start your docker containers: `docker-compose up`
+  1. To start the containers in test mode (using different persistent volumes, so as not to overwrite your development data), use `docker-compose -f test.yml up`
 1. Leave this terminal open 
 
 Once docker has been started you should be able to access the following:
@@ -73,7 +74,7 @@ This is needed for transcoding to work properly.
   * via https: `git clone https://github.com/avalonmediasystem/avalon/`
   * via ssh: `git clone git@github.com:avalonmediasystem/avalon.git`
 1. Enter the repo via `cd avalon` and select the develop branch `git checkout develop`
-1. In the root of your avalon directly make a file called `.env.development` and place the content from the [avalon-docker .env.development into it](https://github.com/avalonmediasystem/avalon-docker/blob/development/.env.development)
+1. In the root of your avalon directly make a file called `.env.development` and place the content from the [avalon-docker .env.development into it](https://github.com/avalonmediasystem/avalon-docker/blob/development/.env.development). Do the same for `.env.test`.
 1. Follow the installation directions in [readme.md](https://github.com/avalonmediasystem/avalon/blob/develop/README.md#installing-avalon-6-for-devs).  However, do not the final `bundle exec rake server:` command.  Skip this step and proceed to the next section.
 
 
@@ -97,7 +98,7 @@ This is needed for transcoding to work properly.
   1.  `docker ps -a` and note the ID of the container you wish to remove
   1.  `docker stop ID`
   1.  `docker rm ID`
-1.  To delete ALL docker containers (not just the Avalon ones, all of them)  on your system `docker stop $(docker ps -a -q)` and `docker rm $(docker ps -a -q)`
+1.  To delete ALL docker containers (not just the Avalon ones, all of them)  on your system `docker stop $(docker ps -a -q)` and `docker rm $(docker ps -a -q).
 
 There is also currently a docker bug where even if you remove the containers following the directions above your qcow2 file (located at: `/Users/YOUR USER NAME/Library/Containers/com.docker.docker/Data/com.docker.driver.amd64-linux/`) will never shrink.  As such you may need to occasionally delete this file and then rerun `docker-compose pull` and `docker-compose up` to trigger a fresh build of your containers and free up disk space.
 
