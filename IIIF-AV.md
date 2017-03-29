@@ -21,6 +21,10 @@ Presently IIIF A/V's two main areas of focus are:
 
 > This has the same division as the **Image API** between access to the bits and a JSON-LD description of the features provided by the service.
 
+**IIIF A/V - Content APIs and the Presentation API**    
+https://goo.gl/oY9bMJ   
+> Quick recap of IIIF Presentation and Image APIs, to help probe what is different for time-based media in the context of use cases and existing community practice for A/V today.
+
 **Development Roadmap**    
 * Q2 2016: Initial workshop, group formation
 * Q3-4 2016: Use Case discussion and research
