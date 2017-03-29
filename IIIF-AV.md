@@ -40,7 +40,7 @@ https://goo.gl/oY9bMJ
 
 **Client Side**
 * Select/utilize an accessible, universally supported media player which can consume IIIF A/V's manifest.
-* Identify new use cases derived from expanded manifest information.
+* Identify new use cases benefiting from expanded/altered manifest information.
 * Identify data items in updated manifest object which may break current player implementation.
 
 (These generally apply to sections below)  
