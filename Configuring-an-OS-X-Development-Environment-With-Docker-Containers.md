@@ -39,6 +39,17 @@ You can use either RVM or RBENV to manage versions of ruby and to switch between
 1.  Install Ruby 2.3.1 by running `rbenv install 2.3.1`
 1.  Set Ruby 2.3.1 to your default ruby via `rbenv use 2.3.1 --default`
 
+## Configure your Masterfiles directory:
+
+This is needed for transcoding to work properly.
+
+1.  Open a new terminal window and log in as root via `sudo su - root`
+1.  `mkdir /masterfiles && chmod 0777 /masterfiles`
+1.  Configure Docker for Mac to allow you to mount `/masterfiles` within a container.
+  1. Click the Docker for Mac menu bar item and select **Preferences...**.<br/>![](https://docs.docker.com/docker-for-mac/images/whale-in-menu-bar.png)
+  1. On the **File Sharing** tab, click **+** and add `/masterfiles` to the list of exported directories.<br/>![](https://docs.docker.com/docker-for-mac/images/settings-file-share.png)
+  1. Click **Apply & Restart** and wait for Docker to restart.
+
 ## Setting up the Docker Containers
 
 1. Git clone the avalon-docker repo: 
@@ -56,17 +67,6 @@ Once docker has been started you should be able to access the following:
 * `http://fedora:8984/fedora/` and access fedora's rest endpoint
 * `http://matterhorn:8080` and see the matterhorn landing page
 * `http://streaming:8880` and see the nginx landing page
-
-## Configure your Masterfiles directory:
-
-This is needed for transcoding to work properly.
-
-1.  Open a new terminal window and log in as root via `sudo su - root`
-1.  `mkdir /masterfiles && chmod 0777 /masterfiles`
-1.  Configure Docker for Mac to allow you to mount `/masterfiles` within a container.
-  1. Click the Docker for Mac menu bar item and select **Preferences...**.<br/>![](https://docs.docker.com/docker-for-mac/images/whale-in-menu-bar.png)
-  1. On the **File Sharing** tab, click **+** and add `/masterfiles` to the list of exported directories.<br/>![](https://docs.docker.com/docker-for-mac/images/settings-file-share.png)
-  1. Click **Apply & Restart** and wait for Docker to restart.
 
 ## Configuring Avalon
 
