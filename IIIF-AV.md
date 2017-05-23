@@ -43,6 +43,7 @@ https://goo.gl/oY9bMJ
 * Identify new use cases benefiting from expanded/altered manifest information.
 * Identify data items in updated manifest object which may break current player implementation.
 
+[Avalon IIIF AV Player POC](https://avalonmediasystem.github.io/avalon-poc-standalone/dist/index.html)
 (These generally apply to sections below)  
 
 **Server Side**
