@@ -11,5 +11,5 @@ First noticed on 23 May 2017 with Google Chrome 58.0.3029.110, although this may
 ## Resolution
 
 1. Open Google Chrome and enter `chrome://settings/content` into the address bar.
-1. Scroll to the *Flash* section of the window that appears.  ![Flash Section of Chrome](http://imgur.com/4BcxhWX)
+1. Scroll to the *Flash* section of the window that appears.  ![Flash Section of Chrome](http://imgur.com/4BcxhWX.png)
 
