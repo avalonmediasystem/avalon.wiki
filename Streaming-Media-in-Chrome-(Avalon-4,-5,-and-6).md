@@ -1,6 +1,6 @@
 ## Summary of the Problem
 
-Media no longer plays back in the Google Chrome Browser.  In Avalon 5 and 6 an error message is displayed stating that Flash is not installed, even if it is.  In Avalon 4 the player loads but shows only zeroes for the duration. 
+Media no longer plays back in the Google Chrome Browser.  In Avalon 5 and 6 an error message is displayed stating that Flash is required to play items, even if you have Flash installed.  In Avalon 4 the player loads but shows only zeroes for the duration. 
 
 First noticed on 23 May 2017 with Google Chrome 58.0.3029.110, although this may apply to previous versions of Google Chrome.  Confirmed to apply to Avalon 4, 5, and 6.
 
