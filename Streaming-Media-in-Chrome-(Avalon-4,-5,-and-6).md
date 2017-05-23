@@ -7,6 +7,11 @@ First noticed on 23 May 2017 with Google Chrome 58.0.3029.110, although this may
 #### Error in Avalon 5 and Avalon 6
 ![Avalon 5 and Avalon 6 error](http://imgur.com/HiUOYQr.png)
 
+#### Error in Avalon 4
+_Note that while the video post loads, the duration in the scrubber bar shows a length of zero._
+![Avalon 4 Error](http://imgur.com/QFXDOuq.png)
+
+
 ## Resolution
 
 1. Open Google Chrome and enter `chrome://settings/content` into the address bar.
