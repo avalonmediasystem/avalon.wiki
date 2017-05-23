@@ -5,7 +5,7 @@ Media no longer plays back in the Google Chrome Browser.  In Avalon 5 and 6 an e
 First noticed on 23 May 2017 with Google Chrome 58.0.3029.110, although this may apply to previous versions of Google Chrome.  Confirmed to apply to Avalon 4, 5, and 6.
 
 #### Error in Avalon 5 and Avalon 6
-![Avalon 5 and Avalon 6 error](http://imgur.com/HiUOYQr.png)
+![Avalon 5 and Avalon 6 error](http://imgur.com/XqMSt7H.png)
 
 #### Error in Avalon 4
 _Note that while the video post loads, the duration in the scrubber bar shows a length of 00:00._
