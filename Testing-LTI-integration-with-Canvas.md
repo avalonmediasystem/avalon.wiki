@@ -17,5 +17,22 @@ This guide will walk you through how to setup the Canvas Learning Management Sys
 1. Start your rails server: `bundle exec rake hydra:server`
 
 ## Configure Canvas for Avalon
+1. Login to Canvas
+The Canavs docker container has default credentials of canvas@example.edu / canvas-docker
+1. Create a Course
+Click `Start a New Course` and fill out the form
+1. Setup an External Tool
+    1. In the new course, go to Settings
+    1. Click the Apps tab
+    1. Click the `+App` button
+    1. Fill out the form with a name, the key/secret pair you made before, and a Launch URL that points to your Avalon instance: `http://127.0.0.1:3000/users/auth/lti/callback`
+1. Add the External Tool to a Module
+    1. Go to Modules
+    1. Create a new Module
+    1. Click the `+` button within your new module
+        1. Select `External Tool` from the dropdown menu
+        1. Fill in the Launch URL from above and give it a name
+        1. Click `Add Item`
+
 ## Configuration of Avalon LTI
 ## Test
