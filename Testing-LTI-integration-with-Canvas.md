@@ -57,3 +57,4 @@ Click `Start a New Course` and fill out the form
 1. Restart the rails server
 
 ## Test
+Go back to Canvas and try the link within the module.  If successful, Avalon should load within an iframe logged in as `canvas@example.edu` and performing a query for the course as an External Group facet search.
