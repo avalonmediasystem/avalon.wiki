@@ -35,4 +35,25 @@ Click `Start a New Course` and fill out the form
         1. Click `Add Item`
 
 ## Configuration of Avalon LTI
+1. Click on the new item inside the module created
+1. Look in the rails log for the request logging and find `tool_consumer_instance_guid`:
+     ```
+     Started POST "/users/auth/lti/callback" for XXX.XXX.XXX.XXX at 2017-08-23 15:39:18 -0400
+       ActiveRecord::SchemaMigration Load (0.1ms)  SELECT "schema_migrations".* FROM "schema_migrations"
+      (lti) Callback phase initiated.
+     Processing by Users::OmniauthCallbacksController#lti as HTML
+       Parameters: {"oauth_consumer_key"=>"fluorine", "oauth_signature_method"=>"HMAC-SHA1", "oauth_timestamp"=>"1503517158", "oauth_nonce"=>"m4TOyaq7EfisyxfO0t1Ws6WBY8ZHllJoL7IjbFpRo", "oauth_version"=>"1.0", "context_id"=>"4dde05e8ca1973bcca9bffc13e1548820eee93a3", "context_label"=>"Course", "context_title"=>"Course LTI Test", "custom_canvas_enrollment_state"=>"active", "ext_roles"=>"urn:lti:instrole:ims/lis/Administrator,urn:lti:instrole:ims/lis/Instructor,urn:lti:role:ims/lis/Instructor,urn:lti:sysrole:ims/lis/SysAdmin,urn:lti:sysrole:ims/lis/User", "launch_presentation_document_target"=>"iframe", "launch_presentation_locale"=>"en", "launch_presentation_return_url"=>"http://localhost/courses/1/external_content/success/external_tool_redirect", "lti_message_type"=>"basic-lti-launch-request", "lti_version"=>"LTI-1p0", "oauth_callback"=>"about:blank", "resource_link_id"=>"6a8aaca162bfc4393804afd4cd53cd94413c48bb", "resource_link_title"=>"Avalon", "roles"=>"Instructor,urn:lti:instrole:ims/lis/Administrator", "tool_consumer_info_product_family_code"=>"canvas", "tool_consumer_info_version"=>"cloud", "tool_consumer_instance_contact_email"=>"canvas@example.edu", "tool_consumer_instance_guid"=>"794d72b707af6ea82cfe3d5d473f16888a8366c7.localhost:3000", "tool_consumer_instance_name"=>"Canvas Docker", "user_id"=>"535fa085f22b4655f48cd5a36a9215f64c062838", "oauth_signature"=>"wfFeHrWuRtQRvEpCun3oexjmtDU="}
+     Attempting to find user with lti strategy
+     ```
+1. Copy `config/lti.yml.example` to `config/lti.yml`
+1. Edit `config.yml` replacing `<lms guid>` with the `tool_consumer_instance_guid` found above and with the settings below:
+     ```
+     794d72b707af6ea82cfe3d5d473f16888a8366c7.localhost:3000:
+       :uid: :tool_consumer_instance_contact_email
+       :email: :tool_consumer_instance_contact_email
+       :context_id: :context_label
+       :context_name: :context_label
+     ```
+1. Restart the rails server
+
 ## Test
