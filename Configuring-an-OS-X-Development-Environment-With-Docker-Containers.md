@@ -80,9 +80,9 @@ Once docker has been started you should be able to access the following:
 
 ## Starting Avalon
 1.  If your docker containers are not up, open a terminal window, cd to your your `avalon-docker` directory and run `docker-compose up`, leave this window open
-1.  Open a new terminal window and cd into your avalon repo, then run `rake resque:scheduler`, leave this window open.
-1.  Open a new terminal window and cd into your avalon repo, then run `rake resque:workers COUNT=1 QUEUE=*`, leave this window open
-1.  Open a new terminal window and cd into your avalon repo, then run `rails s`, leave this window open
+1.  Open a new terminal window and cd into your avalon repo, then run `bundle exec rake resque:scheduler`, leave this window open.
+1.  Open a new terminal window and cd into your avalon repo, then run `bundle exec rake resque:workers COUNT=1 QUEUE=*`, leave this window open
+1.  Open a new terminal window and cd into your avalon repo, then run `bundle exec rails s`, leave this window open
 1.  Visit `localhost:3000`, you should see the Avalon landing page
 1.  In your browser create a new user by going to `http://localhost:3000/users/auth/identity/register`, use the following:
   * Name: archivist1
