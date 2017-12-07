@@ -58,3 +58,6 @@ Click `Start a New Course` and fill out the form
 
 ## Test
 Go back to Canvas and try the link within the module.  If successful, Avalon should load within an iframe logged in as `canvas@example.edu` and performing a query for the course as an External Group facet search.
+
+## Student accounts
+Student accounts can be created by going to a `Course`, then `People` > `+ People`, fill out the necessary info. After a student has been created, click on their name and click `Become` to masquerade as that student.
